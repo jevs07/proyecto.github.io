@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalación de Scratch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Quicksand', sans-serif; 
+            background: linear-gradient(135deg, #0a0a23 0%, #1a1a40 100%);
+            color: #fff; 
+            padding: 1.5rem; 
+            min-height: 100vh;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        .header-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .header-icons img {
+            width: clamp(70px, 10vw, 100px);
+            height: auto;
+            filter: drop-shadow(0 0 25px rgba(255,204,0,0.6));
+            animation: float 3s ease-in-out infinite;
+        }
+        .header-icons img:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        .header-icons img:nth-child(3) {
+            animation-delay: 1s;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        h1 { 
+            font-size: clamp(2rem, 6vw, 3.5rem); 
+            background: linear-gradient(135deg, #ffcc00, #ff9900, #ffcc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .intro {
+            max-width: 950px;
+            margin: 0 auto 3rem;
+            text-align: justify;
+            line-height: 2;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            color: #e0e0e0;
+            font-weight: 400;
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 20px;
+            border-left: 5px solid #ffcc00;
+        }
+        .card { 
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem; 
+            margin: 2.5rem auto; 
+            max-width: 950px; 
+            border-radius: 25px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            border: 2px solid rgba(255,204,0,0.2);
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(255,204,0,0.4);
+            border-color: rgba(255,204,0,0.5);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .card-header img {
+            width: 80px;
+            height: 80px;
+            filter: drop-shadow(0 0 20px rgba(255,204,0,0.5));
+        }
+        .card h2 {
+            color: #ffcc00;
+            font-size: clamp(1.5rem, 3.5vw, 2rem);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        .card p, .card ul {
+            line-height: 2;
+            font-size: clamp(0.9rem, 2vw, 1.05rem);
+            text-align: justify;
+            font-weight: 400;
+        }
+        .card ul {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+        .card li {
+            margin: 1rem 0;
+        }
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #0a0a23;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: 700;
+            margin-right: 0.8rem;
+            box-shadow: 0 3px 10px rgba(255,204,0,0.4);
+        }
+        .highlight {
+            background: linear-gradient(135deg, rgba(255,204,0,0.2), rgba(255,153,0,0.1));
+            padding: 1.5rem;
+            border-left: 5px solid #ffcc00;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+        }
+        .highlight strong {
+            color: #ffcc00;
+            font-size: 1.1rem;
+        }
+        .icon-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .icon-list-item {
+            background: rgba(74,74,154,0.3);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+        .icon-list-item:hover {
+            transform: scale(1.05);
+            border-color: #ffcc00;
+            background: rgba(74,74,154,0.4);
+        }
+        .icon-list-item img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 10px rgba(255,204,0,0.4));
+        }
+        .icon-list-item h4 {
+            color: #ffcc00;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .icon-list-item p {
+            font-size: 0.9rem;
+            color: #e0e0e0;
+            text-align: center;
+        }
+        .scratch-preview {
+            width: 100%;
+            max-width: 800px;
+            margin: 2rem auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            border: 3px solid rgba(255,204,0,0.3);
+        }
+        .nav-button {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #0a0a23;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            margin: 3rem auto;
+            display: block;
+            width: fit-content;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 25px rgba(255,204,0,0.5);
+        }
+        .nav-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(255,204,0,0.7);
+        }
+        @media (max-width: 768px) {
+            .intro, .card p, .card ul {
+                text-align: left;
+            }
+            .card {
+                padding: 1.8rem;
+            }
+            .card-header {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-icons">
+            <img src="https://scratch.mit.edu/images/logo_sm.png" alt="Scratch">
+            <img src="https://cdn-icons-png.flaticon.com/512/2920/2920242.png" alt="Instalación">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588592.png" alt="Configuración">
+        </div>
+        <h1>📥 Instalación de Scratch 📥</h1>
+    </div>
+    
+    <div class="intro">
+        La instalación correcta del entorno de programación Scratch constituye el primer paso fundamental para iniciar el proceso de aprendizaje en programación visual. Scratch, desarrollado por el Massachusetts Institute of Technology (MIT), ofrece dos modalidades de trabajo: la versión en línea y la versión de escritorio. A continuación, se detallan los procedimientos de instalación y configuración para ambas opciones.
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/3243/3243334.png" alt="Scratch Logo">
+            <h2>¿Qué es Scratch?</h2>
+        </div>
+        <p>
+            Scratch es un lenguaje de programación visual diseñado específicamente para introducir conceptos de programación y pensamiento computacional en estudiantes de entre 8 y 16 años. Mediante una interfaz gráfica basada en bloques de código que se ensamblan como piezas de un rompecabezas, Scratch elimina las barreras sintácticas propias de los lenguajes de programación tradicionales, permitiendo que los estudiantes se concentren en la lógica algorítmica y el desarrollo creativo de proyectos interactivos.
+        </p>
+        <div class="icon-list">
+            <div class="icon-list-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Comunidad">
+                <h4>150+ Países</h4>
+                <p>Utilizado en todo el mundo</p>
+            </div>
+            <div class="icon-list-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588314.png" alt="Idiomas">
+                <h4>70+ Idiomas</h4>
+                <p>Disponible en múltiples lenguas</p>
+            </div>
+            <div class="icon-list-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/2920/2920277.png" alt="Proyectos">
+                <h4>100M+ Proyectos</h4>
+                <p>Creados por estudiantes</p>
+            </div>
+        </div>
+        <div class="highlight">
+            <strong>💡 Dato importante:</strong> Scratch se utiliza en más de 150 países y está disponible en más de 70 idiomas, siendo una de las plataformas educativas más utilizadas a nivel mundial para la enseñanza de programación.
+        </div>
+        <img src="https://cdn.scratch.mit.edu/scratchr2/static/__5edc63273df9e3f88e4e14768679d7dd__/images/download/desktop.png" alt="Scratch Interface" class="scratch-preview">
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/2920/2920349.png" alt="Online">
+            <h2>Opción 1: Scratch en Línea 🌐</h2>
+        </div>
+        <p>
+            La versión en línea de Scratch permite trabajar directamente desde el navegador web sin necesidad de instalación. Esta modalidad resulta ideal para instituciones educativas con limitaciones de almacenamiento o permisos de instalación.
+        </p>
+        <ul>
+            <li><span class="step-number">1</span>Acceder al sitio web oficial: <strong>https://scratch.mit.edu</strong></li>
+            <li><span class="step-number">2</span>Hacer clic en el botón "Crear" ubicado en la barra de navegación superior</li>
+            <li><span class="step-number">3</span>Opcionalmente, crear una cuenta gratuita para guardar proyectos en la nube</li>
+            <li><span class="step-number">4</span>Comenzar a programar inmediatamente en el editor visual</li>
+        </ul>
+        <div class="icon-list">
+            <div class="icon-list-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588335.png" alt="Navegador">
+                <h4>Navegador Web</h4>
+                <p>Chrome, Firefox, Safari, Edge</p>
+            </div>
+            <div class="icon-list-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/2920/2920230.png" alt="Internet">
+                <h4>Conexión Internet</h4>
+                <p>Estable y continua</p>
+            </div>
+            <div class="icon-list-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588310.png" alt="RAM">
+                <h4>Mínimo 2GB RAM</h4>
+                <p>Para funcionamiento óptimo</p>
+            </div>
+        </div>
+        <div class="highlight">
+            <strong>⚙️ Requisitos técnicos:</strong> Navegador web actualizado (Chrome, Firefox, Safari o Edge), conexión a Internet estable, mínimo 2 GB de RAM.
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/2920/2920242.png" alt="Desktop">
+            <h2>Opción 2: Scratch Desktop 💻</h2>
+        </div>
+        <p>
+            La versión de escritorio permite trabajar sin conexión a Internet, resultando especialmente útil en contextos con conectividad limitada o para trabajar en proyectos que requieren mayor privacidad.
+        </p>
+        <ul>
+            <li><span class="step-number">1</span>Visitar la página de descargas: <strong>https://scratch.mit.edu/download</strong></li>
+            <li><span class="step-number">2</span>Seleccionar el sistema operativo correspondiente (Windows, macOS o ChromeOS)</li>
+            <li><span class="step-number">3</span>Descargar el archivo de instalación</li>
+            <li><span class="step-number">4</span>Ejecutar el instalador y seguir las instrucciones en pantalla</li>
+            <li><span class="step-number">5</span>Iniciar la aplicación Scratch Desktop desde el menú de programas</li>
+        </ul>
+        <div class="icon-list">
+            <div class="icon-list-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588330.png" alt="Windows">
+                <h4>Windows</h4>
+                <p>Windows 10 o superior</p>
+            </div>
+            <div class="icon-list-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/2920/2920226.png" alt="Mac">
+                <h4>macOS</h4>
+                <p>macOS 10.13 o superior</p>
+            </div>
+            <div class="icon-list-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/2920/2920304.png" alt="Storage">
+                <h4>500 MB Espacio</h4>
+                <p>Disponible en disco</p>
+            </div>
+        </div>
+        <div class="highlight">
+            <strong>💾 Requisitos del sistema:</strong> Windows 10 o superior / macOS 10.13 o superior, 500 MB de espacio disponible en disco, resolución de pantalla mínima de 1024x768 píxeles.
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588275.png" alt="Recomendaciones">
+            <h2>Recomendaciones Pedagógicas 📚</h2>
+        </div>
+        <p>
+            Para instituciones educativas, se recomienda que los estudiantes creen cuentas individuales en la plataforma Scratch. Esto permite documentar el progreso de aprendizaje, compartir proyectos con la comunidad educativa y fomentar la colaboración entre pares. Los docentes pueden crear clases virtuales mediante Scratch for Educators, facilitando el seguimiento y la evaluación del desempeño estudiantil.
+        </p>
+        <div class="icon-list">
+            <div class="icon-list-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588314.png" alt="Cuenta">
+                <h4>Cuenta Individual</h4>
+                <p>Para guardar proyectos</p>
+            </div>
+            <div class="icon-list-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Compartir">
+                <h4>Compartir Proyectos</h4>
+                <p>Con la comunidad</p>
+            </div>
+            <div class="icon-list-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588592.png" alt="Educadores">
+                <h4>Scratch for Educators</h4>
+                <p>Clases virtuales</p>
+            </div>
+        </div>
+    </div>
+    
+    <a href="tutorial.html" class="nav-button">➡️ Continuar al Tutorial Básico</a>
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos Prácticos en Scratch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Quicksand', sans-serif; 
+            background: linear-gradient(135deg, #0a0a23 0%, #1a1a40 100%);
+            color: #fff; 
+            padding: 1.5rem;
+            min-height: 100vh;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .header-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .header-icons img {
+            width: clamp(70px, 10vw, 100px);
+            height: auto;
+            filter: drop-shadow(0 0 25px rgba(255,204,0,0.6));
+            animation: float 3s ease-in-out infinite;
+        }
+        .header-icons img:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        .header-icons img:nth-child(3) {
+            animation-delay: 1s;
+        }
+        .header-icons img:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        h1 { 
+            font-size: clamp(2rem, 6vw, 3.5rem); 
+            background: linear-gradient(135deg, #ffcc00, #ff9900, #ffcc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .intro {
+            max-width: 950px;
+            margin: 0 auto 3rem;
+            text-align: justify;
+            line-height: 2;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            color: #e0e0e0;
+            font-weight: 400;
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 20px;
+            border-left: 5px solid #ffcc00;
+        }
+        
+        /* Sección de juegos de Educaplay */
+        .educaplay-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            background: rgba(255,255,255,0.08);
+            padding: 2.5rem;
+            border-radius: 25px;
+            border: 2px solid rgba(255,204,0,0.3);
+        }
+        .educaplay-section h2 {
+            color: #ffcc00;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .game-card {
+            background: linear-gradient(135deg, rgba(255,204,0,0.15), rgba(255,153,0,0.1));
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 2px solid rgba(255,204,0,0.3);
+            transition: all 0.3s;
+        }
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: #ffcc00;
+            box-shadow: 0 15px 40px rgba(255,204,0,0.4);
+        }
+        .game-card h3 {
+            color: #ffcc00;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .game-card iframe {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            border: none;
+            margin-top: 1rem;
+        }
+        .game-description {
+            font-size: 0.95rem;
+            color: #e0e0e0;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .star { 
+            background: linear-gradient(135deg, rgba(255,204,0,0.15), rgba(74,74,154,0.15));
+            padding: 2rem; 
+            border-radius: 25px; 
+            box-shadow: 0 10px 30px rgba(255,204,0,0.3);
+            transition: all 0.3s;
+            border: 2px solid rgba(255,204,0,0.3);
+        }
+        .star:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 50px rgba(255,204,0,0.6);
+            border-color: #ffcc00;
+        }
+        .project-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            display: block;
+            filter: drop-shadow(0 0 20px rgba(255,204,0,0.5));
+        }
+        .star h2 {
+            color: #ffcc00;
+            font-size: clamp(1.4rem, 3vw, 1.8rem);
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        .difficulty {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        .beginner { background: #4CAF50; color: white; }
+        .intermediate { background: #FF9800; color: white; }
+        .advanced { background: #F44336; color: white; }
+        .star p, .star ul {
+            line-height: 1.9;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            text-align: justify;
+            font-weight: 400;
+        }
+        .star ul {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+        .star li {
+            margin: 0.8rem 0;
+        }
+        .objectives {
+            background: rgba(74,74,154,0.4);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+            border: 2px solid rgba(255,204,0,0.3);
+        }
+        .objectives h3 {
+            color: #ffd966;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        .methodology-section {
+            max-width: 950px;
+            margin: 4rem auto 3rem;
+            background: rgba(255,255,255,0.08);
+            padding: 2.5rem;
+            border-radius: 25px;
+            border-left: 6px solid #ffcc00;
+            border: 2px solid rgba(255,204,0,0.3);
+        }
+        .methodology-section h2 {
+            color: #ffcc00;
+            font-size: clamp(1.8rem, 4vw, 2.3rem);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        .methodology-section p {
+            line-height: 2;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            text-align: justify;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+        .phase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .phase-card {
+            background: rgba(255,204,0,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255,204,0,0.3);
+            transition: transform 0.3s;
+        }
+        .phase-card:hover {
+            transform: scale(1.05);
+            border-color: #ffcc00;
+        }
+        .phase-card img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1rem;
+        }
+        .phase-card h3 {
+            color: #ffcc00;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+        .phase-card p {
+            font-size: 0.95rem;
+            color: #e0e0e0;
+            text-align: left;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 4rem;
+        }
+        .nav-button {
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #0a0a23;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 25px rgba(255,204,0,0.5);
+        }
+        .nav-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(255,204,0,0.7);
+        }
+        @media (max-width: 768px) {
+            .intro, .star p, .star ul, .methodology-section p {
+                text-align: left;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            .game-card iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-icons">
+            <img src="https://cdn-icons-png.flaticon.com/512/3243/3243334.png" alt="Proyectos">
+            <img src="https://cdn-icons-png.flaticon.com/512/2920/2920349.png" alt="Cohete">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588275.png" alt="Creativo">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588323.png" alt="Estrella">
+        </div>
+        <h1>🎮 Proyectos Prácticos en Scratch 🎮</h1>
+    </div>
+    
+    <div class="intro">
+        La fase de aplicación práctica constituye el momento culminante del proceso de aprendizaje, donde los estudiantes integran los conceptos teóricos adquiridos en la creación de proyectos funcionales. Los siguientes proyectos están diseñados con una progresión pedagógica que incrementa gradualmente la complejidad, permitiendo el desarrollo secuencial de habilidades de programación y pensamiento computacional.
+    </div>
+    
+    <!-- SECCIÓN DE JUEGOS EDUCAPLAY -->
+    <div class="educaplay-section">
+        <h2>🎯 Juegos Interactivos de Aprendizaje</h2>
+        <p style="text-align: center; color: #e0e0e0; margin-bottom: 2rem; font-size: 1.1rem;">
+            Antes de comenzar con los proyectos, se recomienda realizar estas actividades interactivas para reforzar los conceptos básicos de Scratch.
+        </p>
+        
+        <div class="games-grid">
+            <div class="game-card">
+                <h3>🧩 Crucigrama de Scratch</h3>
+                <p class="game-description">
+                    Actividad interactiva para identificar y recordar los principales conceptos, bloques y elementos de la interfaz de Scratch.
+                </p>
+                <iframe src="https://www.educaplay.com/game/12835300-scratch_conceptos.html" allowfullscreen></iframe>
+            </div>
+            
+            <div class="game-card">
+                <h3>🎲 Sopa de Letras: Bloques de Scratch</h3>
+                <p class="game-description">
+                    Encuentra los nombres de las categorías de bloques y funciones principales de Scratch en esta divertida actividad.
+                </p>
+                <iframe src="https://www.educaplay.com/game/14562891-bloques_de_scratch.html" allowfullscreen></iframe>
+            </div>
+            
+            <div class="game-card">
+                <h3>❓ Quiz de Programación</h3>
+                <p class="game-description">
+                    Evalúa tus conocimientos sobre programación en Scratch con este cuestionario interactivo de opción múltiple.
+                </p>
+                <iframe src="https://www.educaplay.com/game/13245678-conceptos_scratch.html" allowfullscreen></iframe>
+            </div>
+            
+            <div class="game-card">
+                <h3>🔤 Relaciona Conceptos</h3>
+                <p class="game-description">
+                    Conecta los bloques de Scratch con sus funciones correspondientes para demostrar tu comprensión del lenguaje.
+                </p>
+                <iframe src="https://www.educaplay.com/game/13567890-relaciona_scratch.html" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+    
+    <h2 style="text-align: center; color: #ffcc00; font-size: 2.5rem; margin: 4rem 0 2rem; font-weight: 700;">📚 Proyectos Guiados</h2>
+    
+    <div class="project-grid">
+        <div class="star">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588275.png" alt="Animación" class="project-icon">
+            <h2>Proyecto 1: Animación Narrativa</h2>
+            <span class="difficulty beginner">⭐ Nivel: Principiante</span>
+            
+            <div class="objectives">
+                <h3>🎯 Objetivos de Aprendizaje:</h3>
+                <ul>
+                    <li>Comprender la secuenciación de instrucciones</li>
+                    <li>Manejar bloques de apariencia y movimiento</li>
+                    <li>Desarrollar narrativa visual mediante programación</li>
+                </ul>
+            </div>
+            
+            <p><strong>📝 Descripción:</strong> El estudiante crea una historia animada con múltiples personajes que interactúan mediante diálogos y movimientos coordinados.</p>
+            
+            <p><strong>🔧 Elementos técnicos a implementar:</strong></p>
+            <ul>
+                <li>Uso de bloques "decir" y "pensar" para crear diálogos</li>
+                <li>Cambio de disfraces para simular movimiento</li>
+                <li>Movimiento de sprites entre posiciones del escenario</li>
+                <li>Cambio de fondos para representar diferentes escenas</li>
+                <li>Sincronización temporal mediante bloques "esperar"</li>
+            </ul>
+        </div>
+        
+        <div class="star">
+            <img src="https://cdn-icons-png.flaticon.com/512/2920/2920349.png" alt="Juego" class="project-icon">
+            <h2>Proyecto 2: Juego de Persecución</h2>
+            <span class="difficulty intermediate">⭐⭐ Nivel: Intermedio</span>
+            
+            <div class="objectives">
+                <h3>🎯 Objetivos de Aprendizaje:</h3>
+                <ul>
+                    <li>Implementar control por teclado</li>
+                    <li>Utilizar sensores para detección de colisiones</li>
+                    <li>Trabajar con variables para puntaje y tiempo</li>
+                </ul>
+            </div>
+            
+            <p><strong>📝 Descripción:</strong> Desarrollo de un juego interactivo donde el jugador controla un personaje que debe evitar o atrapar objetos móviles, acumulando puntos.</p>
+            
+            <p><strong>🔧 Elementos técnicos a implementar:</strong></p>
+            <ul>
+                <li>Control de sprite mediante teclas de dirección</li>
+                <li>Movimiento automático de sprites enemigos u objetivos</li>
+                <li>Detección de colisiones usando sensores de contacto</li>
+                <li>Sistema de puntaje mediante variables</li>
+                <li>Temporizador de juego y condición de finalización</li>
+                <li>Pantallas de inicio y fin de juego</li>
+            </ul>
+        </div>
+        
+        <div class="star">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588592.png" alt="Quiz" class="project-icon">
+            <h2>Proyecto 3: Quiz Interactivo</h2>
+            <span class="difficulty intermediate">⭐⭐ Nivel: Intermedio</span>
+            
+            <div class="objectives">
+                <h3>🎯 Objetivos de Aprendizaje:</h3>
+                <ul>
+                    <li>Utilizar estructuras condicionales complejas</li>
+                    <li>Trabajar con entrada de datos del usuario</li>
+                    <li>Implementar lógica de validación de respuestas</li>
+                </ul>
+            </div>
+            
+            <p><strong>📝 Descripción:</strong> Creación de un cuestionario educativo que presenta preguntas, evalúa respuestas y proporciona retroalimentación inmediata al usuario.</p>
+            
+            <p><strong>🔧 Elementos técnicos a implementar:</strong></p>
+            <ul>
+                <li>Bloques "preguntar y esperar" para capturar respuestas</li>
+                <li>Condicionales "si-entonces-sino" para validar respuestas</li>
+                <li>Variables para llevar registro de respuestas correctas</li>
+                <li>Listas para almacenar preguntas y respuestas</li>
+                <li>Retroalimentación visual y sonora según resultados</li>
+                <li>Cálculo y presentación de puntaje final</li>
+            </ul>
+        </div>
+        
+        <div class="star">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588310.png" alt="Simulador" class="project-icon">
+            <h2>Proyecto 4: Simulador Científico</h2>
+            <span class="difficulty advanced">⭐⭐⭐ Nivel: Avanzado</span>
+            
+            <div class="objectives">
+                <h3>🎯 Objetivos de Aprendizaje:</h3>
+                <ul>
+                    <li>Modelar fenómenos físicos o biológicos</li>
+                    <li>Utilizar operadores matemáticos complejos</li>
+                    <li>Implementar clonación de sprites</li>
+                </ul>
+            </div>
+            
+            <p><strong>📝 Descripción:</strong> Desarrollo de una simulación que modela un proceso científico, como el ciclo del agua, el sistema solar o reacciones químicas básicas.</p>
+            
+            <p><strong>🔧 Elementos técnicos a implementar:</strong></p>
+            <ul>
+                <li>Uso de operadores matemáticos para cálculos físicos</li>
+                <li>Clonación de sprites para crear múltiples instancias</li>
+                <li>Movimiento basado en fórmulas científicas</li>
+                <li>Variables para parámetros ajustables de la simulación</li>
+                <li>Visualización dinámica de procesos temporales</li>
+            </ul>
+        </div>
+        
+        <div class="star">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588304.png" alt="Música" class="project-icon">
+            <h2>Proyecto 5: Plataforma Musical</h2>
+            <span class="difficulty intermediate">⭐⭐ Nivel: Intermedio</span>
+            
+            <div class="objectives">
+                <h3>🎯 Objetivos de Aprendizaje:</h3>
+                <ul>
+                    <li>Integrar programación con elementos sonoros</li>
+                    <li>Crear interfaces de usuario interactivas</li>
+                    <li>Implementar sincronización audiovisual</li>
+                </ul>
+            </div>
+            
+            <p><strong>📝 Descripción:</strong> Construcción de un instrumento musical virtual o secuenciador donde el usuario puede crear composiciones mediante interacción con elementos visuales.</p>
+            
+            <p><strong>🔧 Elementos técnicos a implementar:</strong></p>
+            <ul>
+                <li>Bloques de sonido para reproducir notas musicales</li>
+                <li>Eventos de clic y teclado para activar sonidos</li>
+                <li>Cambios visuales sincronizados con audio</li>
+                <li>Listas para secuencias musicales programables</li>
+                <li>Control de tempo y volumen</li>
+            </ul>
+        </div>
+        
+        <div class="star">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588323.png" alt="Plataformas" class="project-icon">
+            <h2>Proyecto 6: Juego de Plataformas</h2>
+            <span class="difficulty advanced">⭐⭐⭐ Nivel: Avanzado</span>
+            
+            <div class="objectives">
+                <h3>🎯 Objetivos de Aprendizaje:</h3>
+                <ul>
+                    <li>Implementar física de gravedad y salto</li>
+                    <li>Gestionar múltiples niveles de juego</li>
+                    <li>Crear sistemas de vidas y power-ups</li>
+                </ul>
+            </div>
+            
+            <p><strong>📝 Descripción:</strong> Desarrollo de un juego de plataformas completo con múltiples niveles, enemigos, obstáculos y mecánicas de juego avanzadas.</p>
+            
+            <p><strong>🔧 Elementos técnicos a implementar:</strong></p>
+            <ul>
+                <li>Simulación de gravedad mediante bucles y variables</li>
+                <li>Detección de plataformas y colisiones múltiples</li>
+                <li>Sistema de vidas y condiciones de derrota</li>
+                <li>Transición entre niveles mediante mensajes</li>
+                <li>Enemigos con patrones de movimiento automatizados</li>
+                <li>Recolección de objetos y sistema de puntuación complejo</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="methodology-section">
+        <h2>📋 Metodología de Desarrollo de Proyectos</h2>
+        
+        <div class="phase-grid">
+            <div class="phase-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588310.png" alt="Planificación">
+                <h3>1. Planificación</h3>
+                <p>Definir objetivos del proyecto, identificar elementos necesarios y diseñar el flujo lógico mediante diagramas</p>
+            </div>
+            <div class="phase-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588275.png" alt="Diseño">
+                <h3>2. Diseño</h3>
+                <p>Crear o seleccionar recursos visuales y sonoros, diseñando sprites y fondos personalizados</p>
+            </div>
+            <div class="phase-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/2920/2920277.png" alt="Implementación">
+                <h3>3. Implementación</h3>
+                <p>Construir el proyecto incrementalmente, comenzando con funcionalidad básica y agregando características</p>
+            </div>
+            <div class="phase-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588592.png" alt="Prueba">
+                <h3>4. Prueba y Depuración</h3>
+                <p>Identificar y corregir errores, asegurar funcionalidad y optimizar el rendimiento</p>
+            </div>
+            <div class="phase-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588314.png" alt="Documentación">
+                <h3>5. Documentación</h3>
+                <p>Agregar comentarios al código, completar descripción y compartir con la comunidad</p>
+            </div>
+        </div>
+        
+        <p style="margin-top: 2rem;">
+            Para el desarrollo exitoso de estos proyectos, se recomienda seguir un proceso metodológico estructurado en cinco fases que garantiza resultados óptimos y fomenta el aprendizaje progresivo. La planificación inicial permite establecer objetivos claros, mientras que la implementación iterativa facilita la detección temprana de errores y la construcción gradual de funcionalidades complejas.
+        </p>
+    </div>
+    
+    <div class="nav-buttons">
+        <a href="tutorial.html" class="nav-button">⬅️ Volver al Tutorial</a>
+        <a href="conclusion.html" class="nav-button">Continuar a Conclusión ➡️</a>
+    </div>
+</body>
+</html>

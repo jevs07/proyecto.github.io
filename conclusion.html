@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conclusión del Proyecto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Quicksand', sans-serif; 
+            background: linear-gradient(135deg, #1a1a40 0%, #2a1a50 100%);
+            color: #fff; 
+            padding: 1.5rem;
+            min-height: 100vh;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .header-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .header-icons img {
+            width: clamp(70px, 10vw, 100px);
+            height: auto;
+            filter: drop-shadow(0 0 30px rgba(255,204,0,0.6));
+            animation: explode 3s infinite;
+        }
+        .header-icons img:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        .header-icons img:nth-child(3) {
+            animation-delay: 1s;
+        }
+        .header-icons img:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+        h1 { 
+            font-size: clamp(2rem, 6vw, 3.5rem); 
+            background: linear-gradient(135deg, #ffcc00, #ff9900, #ffcc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            animation: explode 2s infinite;
+            background-size: 200% 200%;
+        }
+        @keyframes explode { 
+            0%, 100% { transform: scale(1); } 
+            50% { transform: scale(1.08); } 
+        }
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .content-section {
+            max-width: 950px;
+            margin: 0 auto 3rem;
+            background: rgba(255,255,255,0.08);
+            padding: 2.5rem;
+            border-radius: 25px;
+            line-height: 2;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            border-left: 6px solid #ffcc00;
+            text-align: justify;
+            border: 2px solid rgba(255,204,0,0.3);
+        }
+        .content-section h2 {
+            color: #ffcc00;
+            font-size: clamp(1.8rem, 4vw, 2.3rem);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        .content-section h3 {
+            color: #ffd966;
+            font-size: clamp(1.3rem, 3vw, 1.7rem);
+            margin: 2rem 0 1.5rem;
+            font-weight: 600;
+        }
+        .content-section p {
+            margin-bottom: 1.5rem;
+            color: #e0e0e0;
+            font-weight: 400;
+        }
+        .content-section ul {
+            margin: 1.5rem 0 1.5rem 2rem;
+        }
+        .content-section li {
+            margin: 1rem 0;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(255,204,0,0.2), rgba(255,153,0,0.15));
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border: 2px solid rgba(255,204,0,0.5);
+        }
+        .highlight-box strong {
+            color: #ffcc00;
+            font-size: 1.2rem;
+        }
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+        .impact-card {
+            background: rgba(74,74,154,0.3);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255,204,0,0.3);
+            transition: all 0.3s;
+        }
+        .impact-card:hover {
+            transform: translateY(-10px);
+            border-color: #ffcc00;
+            box-shadow: 0 15px 40px rgba(255,204,0,0.4);
+        }
+        .impact-card img {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 0 15px rgba(255,204,0,0.5));
+        }
+        .impact-card h4 {
+            color: #ffcc00;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .impact-card p {
+            font-size: 1rem;
+            color: #e0e0e0;
+            text-align: left;
+        }
+        .statistics {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+        .stat-item {
+            flex: 1;
+            min-width: 220px;
+            background: rgba(255,204,0,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255,204,0,0.3);
+            transition: transform 0.3s;
+        }
+        .stat-item:hover {
+            transform: scale(1.08);
+            border-color: #ffcc00;
+        }
+        .stat-item img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 20px rgba(255,204,0,0.5));
+        }
+        .stat-number {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: #ffcc00;
+            font-weight: 700;
+            display: block;
+        }
+        .stat-label {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: #e0e0e0;
+            margin-top: 0.8rem;
+            font-weight: 500;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+        .benefit-box {
+            background: linear-gradient(135deg, rgba(255,204,0,0.15), rgba(74,74,154,0.15));
+            padding: 1.8rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid rgba(255,204,0,0.3);
+            transition: all 0.3s;
+        }
+        .benefit-box:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: #ffcc00;
+            box-shadow: 0 10px 30px rgba(255,204,0,0.4);
+        }
+        .benefit-box img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 10px rgba(255,204,0,0.4));
+        }
+        .benefit-box h4 {
+            color: #ffcc00;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        .benefit-box p {
+            font-size: 0.95rem;
+            color: #e0e0e0;
+            text-align: center;
+        }
+        .final-message {
+            background: radial-gradient(circle, rgba(74,74,154,0.5), rgba(26,26,64,0.3));
+            padding: 3rem 2rem;
+            border-radius: 30px;
+            text-align: center;
+            margin: 4rem auto;
+            max-width: 850px;
+            border: 3px solid #ffcc00;
+            box-shadow: 0 0 60px rgba(255,204,0,0.3);
+        }
+        .final-message img {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 0 30px rgba(255,204,0,0.7));
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .final-message p {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            line-height: 2;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+        .final-message .highlight-text {
+            font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+            color: #ffcc00;
+            font-weight: 700;
+            display: block;
+            margin-top: 2rem;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 4rem;
+        }
+        .nav-button {
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #0a0a23;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 25px rgba(255,204,0,0.5);
+        }
+        .nav-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(255,204,0,0.7);
+        }
+        @media (max-width: 768px) {
+            .content-section {
+                padding: 2rem;
+                text-align: left;
+            }
+            .impact-grid, .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-icons">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588323.png" alt="Estrella">
+            <img src="https://scratch.mit.edu/images/logo_sm.png" alt="Scratch">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588435.png" alt="Logro">
+            <img src="https://cdn-icons-png.flaticon.com/512/2920/2920349.png" alt="Cohete">
+        </div>
+        <h1>🎓 Conclusiones del Proyecto 🎓</h1>
+    </div>
+    
+    <div class="content-section">
+        <h2>🌟 Reflexiones Finales sobre la Enseñanza de Programación mediante Scratch</h2>
+        
+        <p>
+            El presente proyecto de grado ha demostrado que la implementación de Scratch como herramienta didáctica para la enseñanza de programación en estudiantes de educación básica superior constituye una estrategia pedagógica efectiva y transformadora. A través del desarrollo de esta guía interactiva, se ha evidenciado que los entornos de programación visual no solo facilitan la comprensión de conceptos algorítmicos complejos, sino que también fomentan el desarrollo integral de competencias cognitivas y creativas esenciales para la formación del estudiantado del siglo XXI.
+        </p>
+        
+        <h3>🔍 Hallazgos Principales</h3>
+        
+        <p>
+            La investigación y desarrollo de este material educativo ha permitido identificar diversos hallazgos significativos respecto al proceso de enseñanza-aprendizaje de la programación:
+        </p>
+        
+        <div class="impact-grid">
+            <div class="impact-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588335.png" alt="Accesibilidad">
+                <h4>Accesibilidad Cognitiva</h4>
+                <p>Scratch elimina barreras sintácticas propias de lenguajes textuales, permitiendo que estudiantes se concentren en la lógica y el razonamiento algorítmico desde las primeras etapas del aprendizaje.</p>
+            </div>
+            
+            <div class="impact-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3243/3243334.png" alt="Motivación">
+                <h4>Motivación Intrínseca</h4>
+                <p>La naturaleza visual e interactiva de los proyectos Scratch genera alta motivación estudiantil, promoviendo la persistencia ante desafíos y el aprendizaje autodirigido.</p>
+            </div>
+            
+            <div class="impact-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588592.png" alt="Pensamiento">
+                <h4>Pensamiento Computacional</h4>
+                <p>El trabajo con Scratch desarrolla sistemáticamente habilidades de descomposición de problemas, reconocimiento de patrones, abstracción y diseño algorítmico.</p>
+            </div>
+            
+            <div class="impact-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588275.png" alt="Creatividad">
+                <h4>Creatividad Aplicada</h4>
+                <p>Los estudiantes no solo aprenden conceptos técnicos, sino que los aplican en contextos creativos significativos, fortaleciendo la expresión personal y la innovación.</p>
+            </div>
+        </div>
+        
+        <h3>💪 Competencias Desarrolladas</h3>
+        
+        <p>
+            A través del recorrido formativo propuesto en esta guía, los estudiantes han tenido la oportunidad de desarrollar múltiples competencias transversales:
+        </p>
+        
+        <div class="benefits-grid">
+            <div class="benefit-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588310.png" alt="Resolución">
+                <h4>Resolución de Problemas</h4>
+                <p>Análisis y soluciones algorítmicas sistemáticas</p>
+            </div>
+            <div class="benefit-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/2920/2920304.png" alt="Matemático">
+                <h4>Pensamiento Lógico</h4>
+                <p>Razonamiento secuencial y condicional</p>
+            </div>
+            <div class="benefit-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588275.png" alt="Creatividad">
+                <h4>Creatividad Digital</h4>
+                <p>Proyectos interactivos originales</p>
+            </div>
+            <div class="benefit-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/2920/2920277.png" alt="Depuración">
+                <h4>Depuración y Optimización</h4>
+                <p>Identificación y corrección de errores</p>
+            </div>
+            <div class="benefit-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Colaboración">
+                <h4>Colaboración</h4>
+                <p>Trabajo en proyectos compartidos</p>
+            </div>
+            <div class="benefit-box">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588314.png" alt="Digital">
+                <h4>Alfabetización Digital</h4>
+                <p>Comprensión de sistemas computacionales</p>
+            </div>
+        </div>
+        
+        <ul>
+            <li><strong>🎯 Resolución de Problemas:</strong> Capacidad para analizar situaciones complejas, identificar soluciones algorítmicas y implementarlas sistemáticamente</li>
+            <li><strong>🧠 Pensamiento Lógico-Matemático:</strong> Desarrollo de razonamiento secuencial, condicional e iterativo aplicado a contextos prácticos</li>
+            <li><strong>🎨 Creatividad Digital:</strong> Habilidad para concebir, diseñar e implementar proyectos interactivos originales</li>
+            <li><strong>🔧 Depuración y Optimización:</strong> Competencia para identificar errores, analizar causas y proponer mejoras en programas existentes</li>
+            <li><strong>🤝 Colaboración:</strong> Capacidad para trabajar en proyectos compartidos, documentar código y proporcionar retroalimentación constructiva</li>
+            <li><strong>💻 Alfabetización Digital:</strong> Comprensión profunda del funcionamiento de sistemas computacionales y software interactivo</li>
+        </ul>
+        
+        <div class="highlight-box">
+            <strong>📊 Impacto Educativo Proyectado</strong>
+            <p>
+                La implementación de esta guía en contextos educativos formales tiene el potencial de democratizar el acceso a la educación en ciencias de la computación, reduciendo brechas digitales y preparando a las nuevas generaciones para participar activamente en una sociedad cada vez más tecnologizada. Los conocimientos adquiridos mediante Scratch constituyen una base sólida para avanzar posteriormente hacia lenguajes de programación profesionales y desarrollo de software más complejo.
+            </p>
+        </div>
+        
+        <h3>🔮 Perspectivas Futuras</h3>
+        
+        <p>
+            Este proyecto constituye un punto de partida para futuras investigaciones y desarrollos en el campo de la educación tecnológica. Se identifican las siguientes líneas de continuidad:
+        </p>
+        
+        <ul>
+            <li>📚 Desarrollo de materiales complementarios para docentes que faciliten la implementación curricular de Scratch</li>
+            <li>📏 Creación de sistemas de evaluación que midan objetivamente el desarrollo del pensamiento computacional</li>
+            <li>🔗 Diseño de rutas de aprendizaje progresivas que conecten Scratch con lenguajes de programación textuales</li>
+            <li>📈 Investigación sobre el impacto a largo plazo del aprendizaje temprano de programación en el desempeño académico general</li>
+            <li>♿ Adaptación de metodologías para estudiantes con necesidades educativas especiales</li>
+        </ul>
+    </div>
+    
+    <div class="content-section">
+        <h2>🌍 Impacto en la Comunidad Educativa</h2>
+        
+        <div class="statistics">
+            <div class="stat-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Países">
+                <span class="stat-number">150+</span>
+                <span class="stat-label">Países utilizando Scratch</span>
+            </div>
+            <div class="stat-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588314.png" alt="Idiomas">
+                <span class="stat-number">70+</span>
+                <span class="stat-label">Idiomas disponibles</span>
+            </div>
+            <div class="stat-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3243/3243334.png" alt="Proyectos">
+                <span class="stat-number">100M+</span>
+                <span class="stat-label">Proyectos creados mundialmente</span>
+            </div>
+        </div>
+        
+        <p>
+            Scratch se ha consolidado como la plataforma educativa más utilizada globalmente para la introducción a la programación, con una comunidad activa de millones de estudiantes y educadores que comparten conocimientos y proyectos. Esta guía se suma a ese ecosistema educativo global, contribuyendo al objetivo de hacer accesible la educación en ciencias de la computación para todos los estudiantes, independientemente de su contexto socioeconómico o ubicación geográfica.
+        </p>
+    </div>
+    
+    <div class="final-message">
+        <img src="https://scratch.mit.edu/images/logo_sm.png" alt="Scratch Logo">
+        
+        <p>
+            <strong>El aprendizaje de programación mediante Scratch representa mucho más que la adquisición de habilidades técnicas.</strong>
+        </p>
+        <p>
+            Constituye una puerta de entrada al pensamiento computacional, una herramienta para la expresión creativa y un medio para comprender el mundo digital que nos rodea. Este proyecto de grado reafirma el compromiso educativo de formar ciudadanos digitalmente competentes, creativos y preparados para los desafíos del siglo XXI.
+        </p>
+        <span class="highlight-text">✨ El futuro se programa hoy, un bloque a la vez ✨</span>
+    </div>
+    
+    <div class="nav-buttons">
+        <a href="proyectos.html" class="nav-button">⬅️ Volver a Proyectos</a>
+        <a href="index.html" class="nav-button">🏠 Volver al Inicio</a>
+    </div>
+</body>
+</html>

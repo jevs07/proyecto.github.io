@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Estelar de Scratch - Inicio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Orbitron', sans-serif; 
+            background: #0a0a23; 
+            color: #fff; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 1rem;
+            position: relative; 
+        }
+        .stars { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: transparent; 
+            animation: twinkle 5s infinite; 
+        }
+        @keyframes twinkle { 
+            0%, 100% { opacity: 1; } 
+            50% { opacity: 0.5; } 
+        }
+        .container { 
+            text-align: center; 
+            background: rgba(255,255,255,0.05); 
+            padding: 2rem; 
+            border-radius: 20px; 
+            box-shadow: 0 0 50px rgba(255,255,255,0.2); 
+            max-width: 800px; 
+            width: 100%;
+            animation: float 6s ease-in-out infinite; 
+            position: relative;
+            z-index: 1;
+        }
+        h1 { 
+            font-size: clamp(1.5rem, 5vw, 3rem); 
+            margin-bottom: 1rem; 
+            text-shadow: 0 0 20px #fff; 
+        }
+        .subtitle {
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            color: #ffcc00;
+        }
+        .description {
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            color: #e0e0e0;
+        }
+        .video { 
+            position: relative; 
+            padding-bottom: 56.25%; 
+            height: 0; 
+            margin: 1.5rem 0; 
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .video iframe { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            border-radius: 10px; 
+        }
+        input { 
+            padding: 1rem; 
+            width: 100%; 
+            max-width: 400px;
+            margin-bottom: 1rem; 
+            border-radius: 50px; 
+            border: none; 
+            background: rgba(255,255,255,0.1); 
+            color: #fff; 
+            font-size: 1rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+        input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+        button { 
+            padding: 1rem 2.5rem; 
+            background: #ffcc00; 
+            color: #0a0a23; 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ffcc00;
+        }
+        @keyframes float { 
+            0%, 100% { transform: translateY(0); } 
+            50% { transform: translateY(-20px); } 
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            .description {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <h1>Guía Estelar de Scratch</h1>
+        <p class="subtitle">Herramienta Didáctica para la Enseñanza de Programación en Educación Básica Superior</p>
+        
+        <div class="description">
+            El presente proyecto de grado constituye una propuesta pedagógica innovadora orientada a la introducción de conceptos fundamentales de programación mediante el entorno visual Scratch. Esta guía interactiva se ha diseñado específicamente para estudiantes de educación básica superior, estableciendo un marco teórico-práctico que facilita el desarrollo del pensamiento computacional, la resolución creativa de problemas y el fortalecimiento de competencias digitales esenciales para el siglo XXI.
+        </div>
+        
+        <div class="video">
+            <iframe src="https://www.youtube.com/embed/TU_VIDEO_ID_AQUI" frameborder="0" allowfullscreen></iframe>
+        </div>
+        
+        <form id="form">
+            <input type="text" id="nombre" placeholder="Ingrese su nombre completo..." required>
+            <button type="submit">Iniciar Exploración</button>
+        </form>
+    </div>
+    <script>
+        const nombreInput = document.getElementById('nombre');
+        const form = document.getElementById('form');
+        
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const nombre = nombreInput.value.trim();
+            if (nombre) {
+                sessionStorage.setItem('nombreUsuario', nombre);
+                window.location.href = 'bienvenida.html';
+            }
+        });
+    </script>
+</body>
+</html>

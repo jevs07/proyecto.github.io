@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenida - Guía Estelar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Quicksand', sans-serif; 
+            background: linear-gradient(135deg, #1a1a40 0%, #2a1a50 50%, #3a1a60 100%);
+            color: #fff; 
+            min-height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            padding: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #ffcc00;
+            border-radius: 50%;
+            animation: float-particle 10s infinite;
+            opacity: 0.7;
+        }
+        @keyframes float-particle {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-120px) translateX(60px) rotate(90deg); }
+            50% { transform: translateY(-240px) translateX(-60px) rotate(180deg); }
+            75% { transform: translateY(-120px) translateX(60px) rotate(270deg); }
+        }
+        .container { 
+            padding: 3rem 2.5rem; 
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 35px; 
+            animation: pulse 4s infinite; 
+            max-width: 950px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4), 0 0 70px rgba(255,204,0,0.2);
+            border: 2px solid rgba(255,204,0,0.3);
+        }
+        .welcome-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .welcome-icons img {
+            width: clamp(80px, 12vw, 120px);
+            height: auto;
+            filter: drop-shadow(0 0 30px rgba(255,204,0,0.6));
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        h1 { 
+            font-size: clamp(2.5rem, 7vw, 5rem); 
+            background: linear-gradient(135deg, #ffcc00, #ff9900, #ffcc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            animation: gradient 3s ease infinite;
+            background-size: 200% 200%;
+        }
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .objective {
+            font-size: clamp(1.2rem, 3vw, 1.7rem); 
+            margin: 2rem 0 1.5rem; 
+            line-height: 1.8;
+            color: #ffcc00;
+            font-weight: 600;
+        }
+        .description {
+            font-size: clamp(0.95rem, 2vw, 1.15rem);
+            line-height: 2;
+            margin: 1.5rem 0;
+            text-align: justify;
+            color: #e0e0e0;
+            font-weight: 400;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+        .feature-card {
+            background: linear-gradient(135deg, rgba(255,204,0,0.15), rgba(255,153,0,0.1));
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255,204,0,0.3);
+            transition: all 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            border-color: #ffcc00;
+            background: linear-gradient(135deg, rgba(255,204,0,0.25), rgba(255,153,0,0.2));
+            box-shadow: 0 15px 40px rgba(255,204,0,0.4);
+        }
+        .feature-card img {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 1.2rem;
+            filter: drop-shadow(0 0 15px rgba(255,204,0,0.5));
+        }
+        .feature-card h3 {
+            color: #ffcc00;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        .feature-card p {
+            font-size: 0.95rem;
+            color: #e0e0e0;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .benefit-item {
+            background: rgba(74,74,154,0.3);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 5px solid #ffcc00;
+            transition: transform 0.3s;
+        }
+        .benefit-item:hover {
+            transform: translateX(10px);
+        }
+        .benefit-item img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 1rem;
+        }
+        .benefit-item h4 {
+            color: #ffcc00;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .benefit-item p {
+            font-size: 0.9rem;
+            color: #e0e0e0;
+        }
+        .countdown {
+            font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+            color: #ffcc00;
+            margin-top: 2.5rem;
+            font-weight: 600;
+            padding: 1.5rem;
+            background: rgba(255,204,0,0.15);
+            border-radius: 50px;
+            display: inline-block;
+            border: 2px solid rgba(255,204,0,0.4);
+            box-shadow: 0 0 30px rgba(255,204,0,0.3);
+        }
+        @keyframes pulse { 
+            0%, 100% { transform: scale(1); } 
+            50% { transform: scale(1.03); } 
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1.5rem;
+            }
+            .description {
+                text-align: left;
+            }
+            .welcome-icons {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="welcome-icons">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588435.png" alt="Bienvenida">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588323.png" alt="Estrella">
+            <img src="https://cdn-icons-png.flaticon.com/512/2920/2920349.png" alt="Cohete">
+        </div>
+        
+        <h1 id="saludo">🌟 ¡Bienvenido/a! 🌟</h1>
+        
+        <p class="objective">Objetivo General del Proyecto</p>
+        
+        <p class="description">
+            Este proyecto de grado se fundamenta en la premisa de que el aprendizaje de programación en edades tempranas potencia el desarrollo cognitivo y las habilidades de razonamiento lógico. Scratch, como entorno de programación visual basado en bloques, permite a los estudiantes de educación básica superior adentrarse en conceptos algorítmicos complejos de manera intuitiva y lúdica.
+        </p>
+        
+        <div class="features">
+            <div class="feature-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588310.png" alt="Pensamiento">
+                <h3>Pensamiento Computacional</h3>
+                <p>Desarrolla habilidades de análisis, descomposición de problemas y diseño de soluciones algorítmicas</p>
+            </div>
+            <div class="feature-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588275.png" alt="Creatividad">
+                <h3>Creatividad Digital</h3>
+                <p>Expresa ideas mediante proyectos interactivos, animaciones y juegos personalizados</p>
+            </div>
+            <div class="feature-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588314.png" alt="Colaboración">
+                <h3>Aprendizaje Colaborativo</h3>
+                <p>Comparte proyectos y aprende con una comunidad global de millones de estudiantes</p>
+            </div>
+        </div>
+        
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/2920/2920236.png" alt="Visual">
+                <h4>Interfaz Visual</h4>
+                <p>Bloques de código intuitivos y coloridos</p>
+            </div>
+            <div class="benefit-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3243/3243334.png" alt="Juegos">
+                <h4>Proyectos Divertidos</h4>
+                <p>Crea juegos, animaciones e historias</p>
+            </div>
+            <div class="benefit-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588592.png" alt="Cerebro">
+                <h4>Desarrollo Cognitivo</h4>
+                <p>Fortalece la lógica y el razonamiento</p>
+            </div>
+            <div class="benefit-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Comunidad">
+                <h4>Comunidad Global</h4>
+                <p>Más de 100 millones de proyectos</p>
+            </div>
+        </div>
+        
+        <p class="description">
+            La metodología implementada combina fundamentos teóricos de la programación con actividades prácticas estructuradas, proporcionando un andamiaje pedagógico que facilita la construcción progresiva del conocimiento. Se espera que, al finalizar este recorrido formativo, los participantes hayan desarrollado competencias básicas en pensamiento computacional y estén capacitados para crear proyectos interactivos propios utilizando Scratch.
+        </p>
+        
+        <p class="countdown" id="countdown">⏱️ Redirigiendo en 8 segundos...</p>
+    </div>
+    
+    <script>
+        // Crear partículas
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 40; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particlesContainer.appendChild(particle);
+        }
+        
+        const nombre = sessionStorage.getItem('nombreUsuario') || 'Estudiante';
+        document.getElementById('saludo').textContent = `🌟 ¡Bienvenido/a, ${nombre}! 🌟`;
+        
+        let segundos = 8;
+        const countdownElement = document.getElementById('countdown');
+        
+        const interval = setInterval(() => {
+            segundos--;
+            countdownElement.textContent = `⏱️ Redirigiendo en ${segundos} segundo${segundos !== 1 ? 's' : ''}...`;
+            
+            if (segundos === 0) {
+                clearInterval(interval);
+                window.location.href = 'instalacion.html';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

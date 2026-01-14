@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial Básico de Scratch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Quicksand', sans-serif; 
+            background: linear-gradient(135deg, #1a1a40 0%, #2a1a50 100%);
+            color: #fff; 
+            padding: 1.5rem;
+            min-height: 100vh;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .header-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .header-icons img {
+            width: clamp(70px, 10vw, 100px);
+            height: auto;
+            filter: drop-shadow(0 0 25px rgba(255,204,0,0.6));
+            animation: rotate 10s linear infinite;
+        }
+        .header-icons img:nth-child(2) {
+            animation: bounce 2s ease-in-out infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        h1 { 
+            font-size: clamp(2rem, 6vw, 3.5rem); 
+            background: linear-gradient(135deg, #ffcc00, #ff9900, #ffcc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .intro {
+            max-width: 950px;
+            margin: 0 auto 3rem;
+            text-align: justify;
+            line-height: 2;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            color: #e0e0e0;
+            font-weight: 400;
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 20px;
+            border-left: 5px solid #ffcc00;
+        }
+        .block { 
+            background: linear-gradient(135deg, rgba(255,204,0,0.12), rgba(255,153,0,0.08));
+            color: #fff; 
+            padding: 2.5rem; 
+            margin: 2.5rem auto; 
+            border-radius: 25px; 
+            box-shadow: 0 10px 40px rgba(255,204,0,0.2); 
+            max-width: 950px;
+            border-left: 6px solid #ffcc00;
+            transition: transform 0.3s;
+            border: 2px solid rgba(255,204,0,0.2);
+        }
+        .block:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 50px rgba(255,204,0,0.4);
+            border-color: rgba(255,204,0,0.5);
+        }
+        .block-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .block-header img {
+            width: 70px;
+            height: 70px;
+            filter: drop-shadow(0 0 15px rgba(255,204,0,0.5));
+        }
+        .block h2 {
+            color: #ffcc00;
+            font-size: clamp(1.5rem, 3.5vw, 2rem);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        .block h3 {
+            color: #ffd966;
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            margin: 2rem 0 1rem;
+            font-weight: 600;
+        }
+        .block p, .block ul {
+            line-height: 2;
+            font-size: clamp(0.9rem, 2vw, 1.05rem);
+            text-align: justify;
+            font-weight: 400;
+        }
+        .block ul {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+        .block li {
+            margin: 1rem 0;
+        }
+        .concept-box {
+            background: rgba(74,74,154,0.4);
+            padding: 1.8rem;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+            border: 2px solid rgba(255,204,0,0.4);
+            transition: transform 0.3s;
+        }
+        .concept-box:hover {
+            transform: scale(1.02);
+            border-color: #ffcc00;
+        }
+        .concept-box strong {
+            color: #ffcc00;
+            display: block;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        .category {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #0a0a23;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin: 0.5rem;
+            box-shadow: 0 3px 10px rgba(255,204,0,0.4);
+        }
+        .interface-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .interface-card {
+            background: rgba(255,204,0,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid rgba(255,204,0,0.3);
+            transition: all 0.3s;
+        }
+        .interface-card:hover {
+            transform: translateY(-10px);
+            border-color: #ffcc00;
+            background: rgba(255,204,0,0.2);
+            box-shadow: 0 10px 30px rgba(255,204,0,0.4);
+        }
+        .interface-card img {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 15px rgba(255,204,0,0.5));
+        }
+        .interface-card h4 {
+            color: #ffcc00;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+        .interface-card p {
+            font-size: 0.95rem;
+            color: #e0e0e0;
+            text-align: center;
+        }
+        .scratch-interface {
+            width: 100%;
+            max-width: 900px;
+            margin: 2rem auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            border: 3px solid rgba(255,204,0,0.3);
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+        .nav-button {
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: #0a0a23;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 25px rgba(255,204,0,0.5);
+        }
+        .nav-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(255,204,0,0.7);
+        }
+        @media (max-width: 768px) {
+            .intro, .block p, .block ul {
+                text-align: left;
+            }
+            .block {
+                padding: 1.8rem;
+            }
+            .block-header {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-icons">
+            <img src="https://scratch.mit.edu/images/logo_sm.png" alt="Scratch">
+            <img src="https://cdn-icons-png.flaticon.com/512/2920/2920277.png" alt="Código">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588275.png" alt="Tutorial">
+        </div>
+        <h1>📖 Tutorial Básico de Scratch 📖</h1>
+    </div>
+    
+    <div class="intro">
+        Este tutorial presenta los conceptos fundamentales de programación en Scratch, proporcionando una base sólida para el desarrollo de proyectos interactivos. Se abordan los elementos esenciales de la interfaz, las categorías de bloques de código y los principios básicos del pensamiento algorítmico aplicados al entorno de programación visual.
+    </div>
+    
+    <div class="block">
+        <div class="block-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588335.png" alt="Interfaz">
+            <h2>🖥️ Interfaz de Scratch</h2>
+        </div>
+        <p>
+            La interfaz de Scratch se organiza en cuatro áreas principales diseñadas para facilitar el proceso de programación visual:
+        </p>
+        
+        <img src="https://cdn.scratch.mit.edu/scratchr2/static/__5edc63273df9e3f88e4e14768679d7dd__/images/download/interface.png" alt="Interfaz Scratch" class="scratch-interface">
+        
+        <div class="interface-grid">
+            <div class="interface-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/2920/2920236.png" alt="Bloques">
+                <h4>Área de Bloques</h4>
+                <p>Contiene todos los bloques organizados por categorías y colores</p>
+            </div>
+            <div class="interface-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588310.png" alt="Scripts">
+                <h4>Área de Scripts</h4>
+                <p>Espacio donde se ensamblan los bloques para programar</p>
+            </div>
+            <div class="interface-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588323.png" alt="Escenario">
+                <h4>Escenario</h4>
+                <p>Visualiza la ejecución del programa en tiempo real</p>
+            </div>
+            <div class="interface-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3243/3243334.png" alt="Objetos">
+                <h4>Objetos y Fondos</h4>
+                <p>Gestiona sprites y fondos del proyecto</p>
+            </div>
+        </div>
+        
+        <h3>1️⃣ Área de Bloques</h3>
+        <p>
+            Situada en el lado izquierdo de la pantalla, contiene todos los bloques de código disponibles organizados por categorías funcionales. Los bloques se encuentran codificados por colores para facilitar su identificación y uso.
+        </p>
+        
+        <h3>2️⃣ Área de Scripts</h3>
+        <p>
+            Ubicada en el centro, es el espacio de trabajo donde se ensamblan los bloques de código para crear programas. Los bloques se conectan verticalmente siguiendo una secuencia lógica de ejecución.
+        </p>
+        
+        <h3>3️⃣ Escenario</h3>
+        <p>
+            Posicionado en la parte superior derecha, es el área donde se visualiza la ejecución del programa. Tiene dimensiones de 480x360 píxeles y utiliza un sistema de coordenadas cartesianas con el origen (0,0) en el centro.
+        </p>
+        
+        <h3>4️⃣ Área de Objetos y Fondos</h3>
+        <p>
+            Localizada en la parte inferior derecha, permite gestionar los sprites (objetos) y fondos del proyecto. Cada sprite puede tener sus propios scripts independientes.
+        </p>
+    </div>
+    
+    <div class="block">
+        <div class="block-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/2920/2920277.png" alt="Bloques">
+            <h2>🧩 Categorías de Bloques Fundamentales</h2>
+        </div>
+        <p>
+            Los bloques de Scratch se organizan en diez categorías principales, cada una identificada con un color específico:
+        </p>
+        
+        <div class="concept-box">
+            <strong><span class="category">🔵 Movimiento</span></strong>
+            <p>Controlan el desplazamiento y orientación de los sprites en el escenario. Incluyen bloques para mover pasos, girar grados, ir a coordenadas específicas y deslizarse suavemente.</p>
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588323.png" alt="Movimiento" style="width: 50px; height: 50px; margin-top: 1rem;">
+        </div>
+        
+        <div class="concept-box">
+            <strong><span class="category">🟣 Apariencia</span></strong>
+            <p>Modifican las características visuales de los sprites, como mostrar/ocultar, cambiar disfraces, decir mensajes, cambiar efectos gráficos y gestionar capas de visualización.</p>
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588275.png" alt="Apariencia" style="width: 50px; height: 50px; margin-top: 1rem;">
+        </div>
+        
+        <div class="concept-box">
+            <strong><span class="category">🟪 Sonido</span></strong>
+            <p>Permiten reproducir sonidos y música, controlar volumen, cambiar efectos de audio y gestionar la reproducción de archivos de audio.</p>
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588304.png" alt="Sonido" style="width: 50px; height: 50px; margin-top: 1rem;">
+        </div>
+        
+        <div class="concept-box">
+            <strong><span class="category">🟡 Eventos</span></strong>
+            <p>Inician la ejecución de scripts en respuesta a acciones específicas como clic en bandera verde, pulsación de teclas, clic en sprite o recepción de mensajes.</p>
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588314.png" alt="Eventos" style="width: 50px; height: 50px; margin-top: 1rem;">
+        </div>
+        
+        <div class="concept-box">
+            <strong><span class="category">🟠 Control</span></strong>
+            <p>Gestionan el flujo del programa mediante estructuras condicionales (si-entonces), bucles (repetir, por siempre), esperas y detención de scripts.</p>
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588310.png" alt="Control" style="width: 50px; height: 50px; margin-top: 1rem;">
+        </div>
+        
+        <div class="concept-box">
+            <strong><span class="category">🔵 Sensores</span></strong>
+            <p>Detectan condiciones del entorno como tocar colores u objetos, posición del ratón, teclas presionadas y valores de temporizador.</p>
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588592.png" alt="Sensores" style="width: 50px; height: 50px; margin-top: 1rem;">
+        </div>
+        
+        <div class="concept-box">
+            <strong><span class="category">🟢 Operadores</span></strong>
+            <p>Realizan operaciones matemáticas, lógicas y de manipulación de texto. Incluyen suma, resta, comparaciones, operadores booleanos y funciones matemáticas.</p>
+            <img src="https://cdn-icons-png.flaticon.com/512/2920/2920304.png" alt="Operadores" style="width: 50px; height: 50px; margin-top: 1rem;">
+        </div>
+        
+        <div class="concept-box">
+            <strong><span class="category">🟠 Variables</span></strong>
+            <p>Permiten almacenar y modificar datos durante la ejecución del programa. Fundamentales para mantener puntajes, contadores y estados del programa.</p>
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588330.png" alt="Variables" style="width: 50px; height: 50px; margin-top: 1rem;">
+        </div>
+    </div>
+    
+    <div class="block">
+        <div class="block-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/3588/3588592.png" alt="Conceptos">
+            <h2>💡 Conceptos Fundamentales de Programación</h2>
+        </div>
+        
+        <h3>🔄 Secuencia</h3>
+        <p>
+            La secuencia representa el orden de ejecución de las instrucciones. En Scratch, los bloques se ejecutan de arriba hacia abajo en el orden en que están conectados. Este concepto es fundamental para comprender cómo se desarrolla un programa paso a paso.
+        </p>
+        
+        <h3>🔁 Bucles (Iteración)</h3>
+        <p>
+            Los bucles permiten repetir un conjunto de instrucciones múltiples veces. Scratch ofrece tres tipos principales: "repetir [n] veces" para un número determinado de repeticiones, "por siempre" para crear bucles infinitos, y "repetir hasta que" para bucles condicionales.
+        </p>
+        
+        <h3>❓ Condicionales</h3>
+        <p>
+            Las estructuras condicionales permiten que el programa tome decisiones basadas en condiciones específicas. El bloque "si-entonces" ejecuta código solo cuando se cumple una condición, mientras que "si-entonces-sino" ofrece una alternativa cuando la condición no se cumple.
+        </p>
+        
+        <h3>⚡ Eventos</h3>
+        <p>
+            Los eventos son acciones que desencadenan la ejecución de código. En Scratch, los eventos más comunes incluyen hacer clic en la bandera verde, presionar una tecla específica o hacer clic en un sprite. Este concepto introduce la programación reactiva.
+        </p>
+        
+        <h3>⚙️ Paralelismo</h3>
+        <p>
+            Scratch permite que múltiples scripts se ejecuten simultáneamente, ya sea en el mismo sprite o en sprites diferentes. Esta característica facilita la creación de animaciones complejas y juegos interactivos donde varios elementos actúan al mismo tiempo.
+        </p>
+    </div>
+    
+    <div class="block">
+        <div class="block-header">
+            <img src="https://cdn-icons-png.flaticon.com/512/3243/3243334.png" alt="Práctica">
+            <h2>🚀 Primeros Pasos Prácticos</h2>
+        </div>
+        <p>
+            Para familiarizarse con Scratch, se recomienda comenzar con ejercicios sencillos:
+        </p>
+        <ul>
+            <li>✨ Crear un script que haga que un sprite se mueva de un lado a otro del escenario</li>
+            <li>🎭 Programar una animación simple cambiando entre diferentes disfraces</li>
+            <li>⌨️ Implementar un programa que responda a la pulsación de teclas</li>
+            <li>🔢 Desarrollar un contador utilizando variables</li>
+            <li>💬 Crear una conversación entre dos sprites utilizando bloques de "decir"</li>
+        </ul>
+        <p style="margin-top: 1.5rem;">
+            Estos ejercicios introductorios permiten desarrollar familiaridad con la mecánica de ensamblaje de bloques y comprensión de los conceptos básicos antes de avanzar hacia proyectos más complejos.
+        </p>
+        
+        <div class="interface-grid" style="margin-top: 2rem;">
+            <div class="interface-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/2920/2920349.png" alt="Fácil">
+                <h4>Fácil de Aprender</h4>
+                <p>Interfaz intuitiva para principiantes</p>
+            </div>
+            <div class="interface-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Comunidad">
+                <h4>Comunidad Activa</h4>
+                <p>Millones de proyectos compartidos</p>
+            </div>
+            <div class="interface-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3588/3588314.png" alt="Gratis">
+                <h4>Totalmente Gratuito</h4>
+                <p>Sin costos ni suscripciones</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="nav-buttons">
+        <a href="instalacion.html" class="nav-button">⬅️ Volver a Instalación</a>
+        <a href="proyectos.html" class="nav-button">Continuar a Proyectos ➡️</a>
+    </div>
+</body>
+</html>
